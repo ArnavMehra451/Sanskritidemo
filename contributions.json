@@ -1,0 +1,52 @@
+[
+  {
+    "id": "84242bd107",
+    "author": "Arnav Asudani",
+    "state": "Uttar Pradesh",
+    "title": "My visit to UP",
+    "story": "I visited UP on a very short notice, I assume the trip would be a nuisance on my part, but when I can into contact with the spiritual and social aspect, I was overwhelmed with excitement, my trip included Banaras, Ayodhya and Prayagraj. Each place came its own fair share of cuisine, tourist places and off course traditional temples. From narrow lanes of Banaras to the Magnificent Ram Mandir of Ayodhya. I would have regrated not going there.\nHere, are some pictures of my visit.",
+    "image_paths": [
+      "contributions_images\\f32c5a08beae.jpeg",
+      "contributions_images\\c55522c06af5.jpeg",
+      "contributions_images\\f6f3f34bb2c9.jpeg",
+      "contributions_images\\312404c026bd.jpeg",
+      "contributions_images\\91077f756a2c.jpeg",
+      "contributions_images\\c29aa86d19bb.jpeg"
+    ],
+    "upvotes": 1,
+    "created_at": "2026-12-12 11:47"
+  },
+  {
+    "id": "seed_1",
+    "author": "Aarav S.",
+    "state": "Madhya Pradesh",
+    "title": "Hidden Whispering Galleries & Stepwells of Chanderi",
+    "story": "While visiting Chanderi beyond the main fort, locals showed us an ancient baoli where carved stone steps stay cool even in peak May heat. Handloom weavers nearby still use century-old pit looms passed down across four generations.",
+    "image_path": "",
+    "upvotes": 24,
+    "created_at": "2026-12-05 14:30",
+    "image_paths": []
+  },
+  {
+    "id": "seed_2",
+    "author": "Meera K.",
+    "state": "Rajasthan",
+    "title": "Evening Bhopa Folk Ballads Outside Jaisalmer",
+    "story": "Heard traditional Ravanahatha musicians narrating the epic of Pabuji under the open desert sky. Every painted scroll panel corresponds to a sung verse—living visual storytelling.",
+    "image_path": "",
+    "upvotes": 19,
+    "created_at": "2026-12-06 19:15",
+    "image_paths": []
+  },
+  {
+    "id": "seed_3",
+    "author": "Rohan D.",
+    "state": "Maharashtra",
+    "title": "Monsoon Rainwater Channels at Ajanta Caves",
+    "story": "Look closely along the rock-cut facades at Ajanta—ancient artisans carved subtle drainage grooves into the basalt cliffside to divert monsoon runoff away from the murals.",
+    "image_path": "",
+    "upvotes": 15,
+    "created_at": "2026-12-07 11:05",
+    "image_paths": []
+  }
+]

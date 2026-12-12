@@ -1,3 +1,15 @@
+# Secrets & API keys
 .streamlit/
+.env
+*.env
+
+# Python bytecode & cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Virtual environments & IDE
+.venv/
+venv/
+.vscode/
+.DS_Store
