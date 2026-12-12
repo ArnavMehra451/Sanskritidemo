@@ -1616,8 +1616,9 @@ def get_quiz_set(topic: str, num_questions: int = QUESTIONS_PER_ROUND) -> tuple[
 # CONTRIBUTE PAGE HELPERS
 # ==========================================
 
-CONTRIB_FILE = Path("contributions.json")
-CONTRIB_IMG_DIR = Path("contributions_images")
+BASE_DIR = Path(__file__).resolve().parent
+CONTRIB_FILE = BASE_DIR / "contributions.json"
+CONTRIB_IMG_DIR = BASE_DIR / "contributions_images"
 
 
 def load_contributions() -> list[dict]:
@@ -1625,11 +1626,13 @@ def load_contributions() -> list[dict]:
         try:
             data = json.loads(CONTRIB_FILE.read_text(encoding="utf-8"))
             if isinstance(data, list) and data:
-                # Normalize legacy single "image_path" into "image_paths" if needed
                 for item in data:
                     if "image_paths" not in item:
                         legacy = item.get("image_path", "")
                         item["image_paths"] = [legacy] if legacy else []
+                    item["image_paths"] = [
+                        p.replace("\\", "/") for p in item.get("image_paths", []) if p
+                    ]
                 return data
         except Exception:
             pass
@@ -1694,7 +1697,7 @@ def save_uploaded_contrib_images(uploaded_files) -> list[str]:
         filename = f"{uuid.uuid4().hex[:12]}{ext}"
         dest = CONTRIB_IMG_DIR / filename
         dest.write_bytes(file.getbuffer())
-        saved_paths.append(str(dest))
+        saved_paths.append(f"contributions_images/{filename}")
     return saved_paths
 
 # ==========================================
@@ -2363,7 +2366,14 @@ elif page == "Contribute":
                     st.write(post["story"])
 
                     raw_paths = post.get("image_paths") or ([post["image_path"]] if post.get("image_path") else [])
-                    valid_imgs = [p for p in raw_paths if p and Path(p).exists()]
+                    valid_imgs = []
+                    for p in raw_paths:
+                        if not p:
+                            continue
+                        norm = str(p).replace("\\", "/")
+                        candidate = Path(norm) if Path(norm).is_absolute() else (BASE_DIR / norm)
+                        if candidate.exists():
+                            valid_imgs.append(str(candidate.resolve()))
 
                     if len(valid_imgs) == 1:
                         st.image(valid_imgs[0], use_container_width=True)
